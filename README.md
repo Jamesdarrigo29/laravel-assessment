@@ -10,9 +10,13 @@
 
 This is a [Laravel](https://laravel.com/) project using [Livewire](https://livewire.laravel.com/) for reactive UI components.
 
-## 
-[l
-'lh]
+## Prerequisites
+
+- PHP 8.4 or higher (this project's dependencies require ≥8.4; `composer install` will fail on 8.3)
+- Composer 2.x
+- Node.js
+
+## Getting Started
 
 Install PHP dependencies:
 
@@ -20,7 +24,7 @@ Install PHP dependencies:
 composer install
 ```
 
-Copy the example environment file and create a .env:
+Copy the example environment file:
 
 ```bash
 cp .env.example .env
@@ -61,9 +65,11 @@ The app is configured to return a default list of destinations from hardcoded da
 docker compose up -d
 ```
 
-2. Uncomment the MySQL connection settings in `.env`:
+2. Comment out the default SQLite connection and uncomment the MySQL connection settings in `.env`:
 
 ```
+# DB_CONNECTION=sqlite
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
