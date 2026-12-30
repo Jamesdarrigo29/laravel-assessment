@@ -34,12 +34,15 @@ class DestinationExplorer extends Component
         }
 
         $this->filteredDestinations = array_filter($this->destinations, function ($destination) use ($searchTerm) {
-            return str_contains($destination['name'], $searchTerm) ||
-                str_contains($destination['country'], $searchTerm) ||
-                str_contains($destination['region'], $searchTerm) ||
-                str_contains($destination['cost_level'], $searchTerm) ||
-                str_contains(json_encode($destination['activities']), $searchTerm) ||
-                str_contains($destination['average_daily_budget'], $searchTerm);
+
+            $term = strtolower($searchTerm);
+
+            return str_contains(strtolower($destination['name']), $term) ||
+                str_contains(strtolower($destination['country']), $term) ||
+                str_contains(strtolower($destination['region']), $term) ||
+                str_contains(strtolower($destination['cost_level']), $term) ||
+                str_contains(strtolower(json_encode($destination['activities'])), $term) ||
+                str_contains((string) $destination['average_daily_budget'], $term);
         });
     }
 
