@@ -10,12 +10,26 @@
 
 This is a [Laravel](https://laravel.com/) project using [Livewire](https://livewire.laravel.com/) for reactive UI components.
 
-## Getting Started
+## 
+[l
+'lh]
 
 Install PHP dependencies:
 
 ```bash
 composer install
+```
+
+Copy the example environment file and create a .env:
+
+```bash
+cp .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
 ```
 
 Install front-end dependencies and build assets:
