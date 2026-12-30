@@ -17,8 +17,11 @@ class DestinationExplorer extends Component
         // Uncomment this to use the database
         // $this->destinations = \App\Models\Destination::all()->toArray();
 
+        // Comment this to use the database
         $this->destinations = $this->getHardcodedDestinations();
+        
         $this->filteredDestinations = $this->destinations;
+
     }
 
     public function search()
