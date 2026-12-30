@@ -15,11 +15,13 @@ class DestinationExplorer extends Component
     public function mount()
     {
         // Uncomment this to use the database
-        // $this->destinations = \App\Models\Destination::all()->toArray();
+        // $this->destinations = \App\Models\Destination::orderBy('region')->get()->toArray();
 
         // Comment this to use the database
         $this->destinations = $this->getHardcodedDestinations();
         
+        usort($this->destinations, fn ($a, $b) => strcmp($a['country'], $b['country']));
+
         $this->filteredDestinations = $this->destinations;
 
     }
