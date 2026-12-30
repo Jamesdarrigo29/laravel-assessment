@@ -6,7 +6,7 @@
         <p>Search</p>
         <p>Searching for: <span id="search-term">{{ $searchTerm }}</span></p>
         <input type="text" wire:model="searchTerm" wire:keydown="search" style="border: 1px solid black; padding: 4px;">
-        <button wire:click="resetSearch">Reset Search</button>
+        <button wire:click="resetSearch" style="cursor: pointer;">Reset Search</button>
     </div>
     <br>
     <br>
