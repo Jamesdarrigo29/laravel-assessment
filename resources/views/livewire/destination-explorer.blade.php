@@ -1,12 +1,12 @@
-<div>
-    <h1 style="font-size: 24px; font-weight: bold;">Project Expedition Destinations</h1>
+<div class="max-w-5xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-1">Project Expedition Destinations</h1>
     <br>
     <br>
-    <div>
-        <p>Search</p>
+    <div class="">
+        <p class="text-xl font-bold mb-3">Search</p>
         <p>Searching for: <span id="search-term">{{ $searchTerm }}</span></p>
-        <input type="text" wire:model="searchTerm" wire:keydown="search" style="border: 1px solid black; padding: 4px;">
-        <button wire:click="resetSearch">Reset Search</button>
+        <input class="h-10" type="text" wire:model="searchTerm" wire:keydown="search" style="border: 1px solid black; padding: 4px;">
+        <button class="border border-gray-300 rounded px-3 py-2" wire:click="resetSearch" style="cursor: pointer;">Reset Search</button>
     </div>
     <br>
     <br>

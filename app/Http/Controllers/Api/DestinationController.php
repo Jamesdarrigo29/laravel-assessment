@@ -11,6 +11,7 @@ class DestinationController extends Controller
         // Uncomment this to use the database
         // $data = \App\Models\Destination::all();
 
+        // Comment this line to use the hardcoded data
         $data = $this->getHardcodedDestinations();
 
         return response()->json(['data' => $data]);
