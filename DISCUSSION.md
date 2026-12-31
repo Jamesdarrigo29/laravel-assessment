@@ -30,6 +30,16 @@
 
 -- Last changes I made were cosmetic, centering the elements on the page and adding some styling to the search header, form input, and reset search button.
 
+## Section 4 & What I'd Do With More Time
+
+-- I spent my 3 hours planning my workflow and branching strategy, setting up the project, and working through the earlier sections, while also planning for how this is all presented to whomever reviews this assessment. I did not implement Section 4.
+
+-- With more time, I would remove the `/api/seed` route altogether. I don't believe there should be an HTTP route to seed the database when `php artisan db:seed` already does this. If the route had to stay, I would require a Sanctum token plus a permission check, since being logged in alone shouldn't be enough to write to the database.
+
+-- I would keep `/api/destinations` public, since it is read-only catalogue data, and add rate limiting to prevent abuse. If it later needed to be restricted to known clients, I would use Sanctum, as it is Laravel's conventional choice for API tokens and the `User` model and `users` table already exist.
+
+-- I would also add tests covering requests with no token, a token without permission, and a token with permission.
+
 ## Notes & Thoughts
 
 -- As there need to be changes to the `mount()` function in Livewire/DestinationExplorer.php and to the destinations API endpoint in app/Http/Controllers/Api/DestinationController.php depending on if a developer will be using MySQL or sqlite, I believe there should be a .env variable called `USE_DATABASE` that allows for 'true' or 'false', and add logic in above files to detect which value that environment variable holds, determining where to pull the data from (db or hardcoded) for data consistency, instead of having to manually comment and uncomment lines.
